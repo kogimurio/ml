@@ -2,6 +2,7 @@ import numpy as np
 from sklearn import linear_model
 import pickle
 import sklearn
+import joblib
 
 #Reshaped for Logistic function.
 #X represents the size of a tumor in centimeters.
@@ -23,13 +24,17 @@ for _ in range(30):
     
     if acc > best:
         best = acc
-        # Save the model
-        with open("logistic_model.pkl", 'wb') as f:
-            pickle.dump(logr, f)"""
+        # Save the model with Pickle
+        # with open("logistic_model.pkl", 'wb') as f:
+        #     pickle.dump(logr, f)
+        # Save the model with Joblib
+        joblib.dump(logr, "model.pkl")"""
+        
     
 # Load the model
-with open("logistic_model.pkl", "rb") as f:
-    logr = pickle.load(f)
+# with open("logistic_model.pkl", "rb") as f:
+#     logr = pickle.load(f)
+logr = joblib.load("model.pkl")
 
 log_odds = logr.coef_
 odds = np.exp(log_odds)
