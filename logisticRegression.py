@@ -1,6 +1,7 @@
 import numpy as np
 from sklearn import linear_model
 import pickle
+import sklearn
 
 #Reshaped for Logistic function.
 #X represents the size of a tumor in centimeters.
@@ -10,12 +11,21 @@ X = np.array([3.78, 2.44, 2.09, 0.14, 1.72, 1.65, 4.92, 4.37, 4.96, 4.52, 3.69, 
 #y represents whether or not the tumor is cancerous (0 for "No", 1 for "Yes").
 y = np.array([0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1])
 
-"""logr = linear_model.LogisticRegression()
-logr.fit(X, y)
+"""best = 0
+for _ in range(30):
+    x_train, x_test, y_train, y_test = sklearn.model_selection.train_test_split(X, y, test_size = 0.1)
 
-# Save the model
-with open("logistic_model.pkl", 'wb') as f:
-    pickle.dump(logr, f)"""
+    logr = linear_model.LogisticRegression()
+    logr.fit(x_train, y_train)
+
+    acc = logr.score(x_test, y_test)
+    print(f"Accuracy {acc}")
+    
+    if acc > best:
+        best = acc
+        # Save the model
+        with open("logistic_model.pkl", 'wb') as f:
+            pickle.dump(logr, f)"""
     
 # Load the model
 with open("logistic_model.pkl", "rb") as f:
